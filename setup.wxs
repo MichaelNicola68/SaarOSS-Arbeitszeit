@@ -1,0 +1,42 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+ <Package Name="SaarOSS Arbeitszeit" Manufacturer="SaarOSS.de - Michael Nicola" Version="1.1.1" Language="1031" Codepage="1252" UpgradeCode="E3BB600B-8EE7-4DF9-95F2-AAF874EE6496" Scope="perUser" InstallerVersion="500">
+  <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von SaarOSS Arbeitszeit ist bereits installiert."/>
+  <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+  <Icon Id="ZeitIcon111" SourceFile="zeit.ico"/>
+  <Property Id="ARPPRODUCTICON" Value="ZeitIcon111"/>
+  <Property Id="ARPURLINFOABOUT" Value="https://www.saaross.de/"/>
+  <StandardDirectory Id="LocalAppDataFolder">
+   <Directory Id="ProgramsDir" Name="Programs">
+    <Directory Id="INSTALLFOLDER" Name="SaarOSS Arbeitszeit">
+     <Component Id="AppFiles" Guid="66D04ABC-FD6A-4917-8816-2F6B51D221C5">
+      <File Id="Exe" Source="SaarOSS-Arbeitszeit.exe"/>
+      <File Id="Licence" Source="COPYING.txt"/>
+      <File Id="Manual" Source="Anleitung.txt"/>
+      <RegistryValue Root="HKCU" Key="Software\SaarOSS\Arbeitszeit" Name="Installationsort" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes"/>
+      <RemoveFolder Id="RemoveApp" Directory="INSTALLFOLDER" On="uninstall"/>
+      <File Id="RustNotices" Source="COPYRIGHT-library.html"/>
+     </Component>
+    </Directory>
+   </Directory>
+  </StandardDirectory>
+  <StandardDirectory Id="DesktopFolder">
+   <Component Id="DesktopLink" Guid="FC12A4B7-2C9F-477E-9684-970568B6974C">
+    <Shortcut Id="Desktop" Name="SaarOSS Arbeitszeit" Target="[#Exe]" WorkingDirectory="INSTALLFOLDER" Icon="ZeitIcon111"/>
+    <RegistryValue Root="HKCU" Key="Software\SaarOSS\Arbeitszeit" Name="Desktop" Type="integer" Value="1" KeyPath="yes"/>
+   </Component>
+  </StandardDirectory>
+  <StandardDirectory Id="ProgramMenuFolder">
+   <Component Id="StartLink" Guid="9D97948D-59F8-45A1-A923-8C3D00B7706C">
+    <Shortcut Id="Start" Name="SaarOSS Arbeitszeit" Target="[#Exe]" WorkingDirectory="INSTALLFOLDER" Icon="ZeitIcon111"/>
+    <RegistryValue Root="HKCU" Key="Software\SaarOSS\Arbeitszeit" Name="Start" Type="integer" Value="1" KeyPath="yes"/>
+   </Component>
+  </StandardDirectory>
+  <Feature Id="Main" Title="SaarOSS Arbeitszeit" Level="1">
+   <ComponentRef Id="AppFiles"/><ComponentRef Id="StartLink"/><ComponentRef Id="DesktopLink"/>
+  </Feature>
+  <ui:WixUI Id="WixUI_Minimal"/>
+  <WixVariable Id="WixUILicenseRtf" Value="Lizenz.rtf"/>
+ </Package>
+</Wix>
+
+

@@ -1,0 +1,22 @@
+LIBRARY gdiplus.dll
+EXPORTS
+GdiplusStartup
+GdipCreateFromHDC
+GdipDeleteGraphics
+GdipSetSmoothingMode
+GdipCreateSolidFill
+GdipDeleteBrush
+GdipFillRectangle
+GdipCreatePath
+GdipAddPathArc
+GdipClosePathFigure
+GdipFillPath
+GdipDeletePath
+GdipCreatePen1
+GdipDeletePen
+GdipDrawArc
+GdipDrawLine
+GdipCreateBitmapFromFile
+GdipBitmapLockBits
+GdipBitmapUnlockBits
+GdipDisposeImage

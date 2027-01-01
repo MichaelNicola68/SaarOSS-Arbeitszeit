@@ -1,0 +1,81 @@
+SaarOSS Arbeitszeit 1.1.1 für Windows 10/11 x64
+Hersteller: SaarOSS.de - Michael Nicola
+Programmiert von: ChatGPT (OpenAI)
+Lizenz: GPL-3.0 Open Source
+
+Update von Version 1.0.0 oder 1.1.0
+Vor dem Update die Daten über „Sicherungen“ zusätzlich extern sichern.
+Schließe die Anwendung und starte das neue MSI im selben Windows-Konto.
+Einträge aus Version 1.0.0 haben noch keine Kilometerangabe. Die neue
+Version liest auch ältere Sicherungen. Sobald Kilometer gespeichert sind,
+ist zum Lesen des neuen Datenstands Version 1.1.0 oder neuer erforderlich.
+Bei einer Rückkehr zu 1.0.0 einen vor dem Update gesicherten Stand verwenden.
+Spätere Änderungen sind in dieser alten Sicherung nicht enthalten.
+
+Erster Start
+Gib deinen Namen, deine Anschrift und bei Bedarf weitere Kontaktdaten ein.
+Mit „Speichern & starten“ übernimmst du sie in künftige PDF-Nachweise.
+Über „Später eintragen“ kannst du direkt beginnen. Änderungen findest du
+links unter „Mein Profil“. Die App ist für eine Person je Windows-Profil gedacht.
+
+Zeiterfassung
+1. Tippe den Namen eines Arbeitsplatzes oder einer Firma ein. Bei mehreren
+   Arbeitsplätzen in derselben Firma kannst du z. B. „Firma Müller – Lager“
+   und „Firma Müller – Büro“ anlegen. Das Pfeilsymbol öffnet gespeicherte Namen.
+2. Trage das Startdatum ein (TT.MM.JJJJ) oder nutze den Kalender.
+3. Gib Beginn und Ende als 08:15 oder 0815 ein und die Pause in Minuten.
+   Beispiel: 08:00 bis 16:30 mit 30 Min. Pause ergibt 08:00 Stunden netto.
+4. Trage bei Bedarf die gefahrene Gesamtstrecke für diesen Einsatz in km ein.
+   Rechne Hin- und Rückfahrt selbst zusammen. Beispiel: 12,4 km je Richtung
+   ergeben 24,8 km. Das Programm verdoppelt nichts. Bei mehreren Einsätzen
+   die Fahrt nur einmal zuordnen oder die Strecke passend aufteilen.
+   Komma oder Punkt und bis zu zwei Nachkommastellen sind möglich.
+   Leer bedeutet keine Angabe, 0 bedeutet keine Fahrt. Über den Stift kannst
+   du die Strecke auch nachträglich ergänzen oder korrigieren.
+   Eine Notiz ist optional. Klicke auf „Zeit speichern“ oder drücke Strg+S.
+   Erfasse für jeden Wechsel einen eigenen Einsatz. Zeiten dürfen direkt
+   aneinandergrenzen. Überschneidungen sind auch zwischen Firmen gesperrt.
+   Teilen sich mehrere Einsätze eine Pause, trage sie nur einmal ein.
+5. Mit dem Stift änderst du einen Eintrag. Der Papierkorb löscht nach Rückfrage.
+   Über „Arbeitsplätze“ kannst du Namen anlegen und für alle Buchungen ändern.
+   Ein Arbeitsplatz mit zugeordneten Zeiten kann nicht entfernt werden.
+
+Die Berechnung nutzt lokale Uhrzeiten ohne Sommerzeitkorrektur. Ist das Ende
+früher als der Beginn, fragt das Programm nach dem Folgetag. „+1“ zeigt
+den Folgetag an. Die gesamte Schicht zählt zum Startdatum. Gleiche Start-
+und Endzeit ist unzulässig. Für Schichten ab 24 Stunden mehrere Einträge anlegen.
+
+Auswertung und Druck
+Wähle unter „Zeiterfassung“ den Monat und ggf. einen Arbeitsplatz. Klicke
+auf „Zur Auswertung“. Du kannst auch Von und Bis (jeweils einschließlich)
+ändern und „Anzeigen“ drücken. „Alle Daten“ erweitert den Zeitraum, der
+Arbeitsplatzfilter bleibt erhalten. Der PDF- und der CSV-Export berücksichtigen
+beide Datumsfelder und den aktiven Filter, auch über mehrere Bildschirmseiten.
+„PDF & Drucken“ erzeugt einen A4-Nachweis unter einem neuen Dateinamen.
+Das Standardprogramm öffnet die PDF. Dort druckst du mit Strg+P.
+Die PDF enthält die gespeicherten Profildaten und die Notizen. Bitte vor
+Weitergabe prüfen. Die Schrift unterstützt westeuropäische Zeichen (WinAnsi).
+Die Kilometer werden je Arbeitsplatz und für den Zeitraum addiert.
+Es zählen nur eingetragene Werte. Ein Strich steht für fehlende Angaben.
+Das Feld „Strecke (km)“ steht in der CSV-Datei ganz rechts.
+Die CSV-Datei enthält Einzelzeiten inklusive Nettominuten und Dezimalstunden.
+Sie verwendet UTF-8 und Semikolon. Dateien werden nicht überschrieben.
+
+Sicherung und Wiederherstellung
+Datenordner: %LOCALAPPDATA%\SaarOSS\Arbeitszeit
+Zeiten, Profil und Sicherungen sind unverschlüsselt. Sie bleiben beim Entfernen
+der App erhalten. Schütze dein Windows-Benutzerkonto und externe Kopien.
+„Sicherungen“ > „Sichern“ legt eine geprüfte .saz-Datei an. Sichere regelmäßig
+auf einem zweiten Datenträger. Die App hält zusätzlich die letzten 30 lokalen
+Stände vor Änderungen bereit. Über „Wiederherstellen“ wählst du eine .saz-Datei.
+Nach Bestätigung ersetzt sie alle gespeicherten Daten einschließlich Profil.
+Der vorherige Stand wird zuvor gesichert. Eine defekte Hauptdatei löst beim
+Start einen Wiederherstellungsdialog aus. Die SHA-256-Prüfung dient zur
+Erkennung von Beschädigungen. Sie bestätigt nicht die Herkunft einer Datei.
+
+Installation und Entfernen
+Das MSI installiert für den angemeldeten Benutzer und legt Verknüpfungen auf
+dem Desktop und im Startmenü an. Zum Entfernen die App schließen und unter
+Windows-Einstellungen > Apps > Installierte Apps „SaarOSS Arbeitszeit“ wählen.
+Vor einem Update oder der Deinstallation eine externe Sicherung erstellen.
+
